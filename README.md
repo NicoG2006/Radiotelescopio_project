@@ -1,6 +1,6 @@
 # Radiotelescope_project
 
-Colombia's geographical conditions are highly diverse. Regions such as the La Candelaria Desert (Boyacá), La Bricha rural area (Macaravita, Santander), and the Upper Guajira (surrounding the Macuira National Natural Park) offer exceptionally low radio frequency interference (RFI) and minimal light pollution. Consequently, Colombia possesses optimal conditions for advanced astronomical observations. This project focuses on building a functional, scaled radio telescope prototype completely from scratch.
+Colombia's geographical conditions are highly diverse. Regions such as the La Candelaria Desert (Boyacá), La Bricha rural area (Macaravita, Santander), and the Upper Guajira (surrounding the Macuira National Natural Park) offer exceptionally low radio frequency interference (RFI) and minimal light pollution. Consequently, Colombia possesses optimal conditions for advanced astronomical observations. This project focuses on building a functional, scaled radio telescope prototype for solar flarers, and jovian emissions, completely from scratch.
 
 ## Design Specifications
 
@@ -14,7 +14,7 @@ This project is divided into 4 key stages:
 The goal of this system is to accurately track diverse cosmic **radio sources**. This enables the system to capture data at different times and intervals to study various astronomical **phenomena**.
 
 It utilizes the following hardware and software components: 
-* **ESP32-C3 SuperMini** (Microcontroller)
+* **ESP32-s3** (Microcontroller)
 * **Servo Motors** (Actuators for pan/tilt movement)
 * **Python** (Core development language)
 * **Astropy** (Library for astronomical calculations)
@@ -25,10 +25,13 @@ This system is designed to be highly replicable at different scales.
 > **Note:** This stage does not include a real antenna.
 
 ## Stage 2: RF (Radio Frequency) Design and Implementation
-The goal of this stage is to implement an LNA (Low Noise Amplifier) and an SDR (Software Defined Radio), leveraging advanced DSP (Digital Signal Processing) algorithms to capture, filter, and process the various signals acquired by the system.
+The goal of this stage is to implement an LNA (Low Noise Amplifier) with a band pass filter, for a widht from 10Mhz-40MHz, and an SDR (Software Defined Radio), leveraging advanced DSP (Digital Signal Processing) algorithms to capture, filter, and process the various signals acquired by the system.
 
 It utilizes the following hardware and software components:
-* **To be defined**
+* J310 JFET transistor
+* Capacitors
+* Inductances
+* FPGA (**to define**)
 
 > **Note:** This stage includes a prototype with a real antenna.
 
