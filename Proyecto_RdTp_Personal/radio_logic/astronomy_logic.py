@@ -6,23 +6,32 @@ import time as t
 from astropy.utils.iers import conf
 
 conf.auto_max_age = None
+#Convierte del formato de coordenadas sexagesimal a grados decimales automaticamente
+def conversion(data):
+    hms, gms = data
+    h,m,s = [float(x) for x in hms.replace('h',' ').replace('m',' ').replace('s', '').split()]
+    signus = -1 if gms.startswith('-') else 1
+    g,dm,ds = [float(x) for x in gms.lstrip('+-').replace('g', ' ').replace('m',' ').replace('s', '').split()]
+    ra=(h+m/60+s/3600)*15
+    dec = signus*(g+dm/60+ds/3600)
+    return ra,dec
+
 
 def pedir_raDec():
     print("="*30)
-    print("🛰️ ENTRADA DE COORDENADAS MANUAL")
+    print("ENTRADA DE COORDENADAS MANUAL")
 
-    indate = input("Ingresar RA y Dec (separados por espacio): ").split()
+    indata = input("Ingresar RA y Dec (separados por espacio): ").split()
     print("="*30)
     try:    
         #En caso de que el usuario ingrese más datos
-        if len(indate)!=2:
-            print("Solo debe registar Alt y Az")
+        if len(indata)!=2:
+            print("Solo debe registar RA y DEC")
             return None 
+        ra,dec = conversion(indata)
     
-        #Conviere cada dato en float operable
-        coord = SkyCoord(indate[0],indate[1], unit=(u.hourangle, u.deg) if 'h' in indate[0] else (u.deg, u.deg))
-        return coord.ra.deg, coord.dec.deg
-    except ValueError: #En caso de meter texto o algun caracter no valido
+        return ra, dec
+    except ValueError: #En caso de ingresar texto o algun caracter no valido
         print("Error, debes ingresar datos en grados y decimales")
         return None
     
@@ -40,7 +49,7 @@ def buscar_sol():
         print(f"REPORTE SOLAR")
         print(f"Hora UTC: {Time.now()}")
         print("=" * 30)
-        #esp=cm.conectaresp()
+        esp=cm.conectaresp()
         while True:
             #Cada inicio de bucle debe actualizarce el tiempo por ende se deja acá dentro
             ahora = Time.now()
@@ -50,7 +59,7 @@ def buscar_sol():
             print(f"Elevación (Cuánto subir): {sol_pos.alt:.2f}")
             print("-" * 30)
             #Envía de inmediato datos de AzAlt en un solo viaje al esp32
-            #cm.sendAzAlt(esp, sol_pos.az.deg, sol_pos.alt.deg)
+            cm.sendAzAlt(esp, sol_pos.az.deg, sol_pos.alt.deg)
             t.sleep(2) #Da espera de 2 segudnos para el próximo calculo      
     except KeyboardInterrupt: #En caso de que desee terminar rastreo hacer Keyinterrupt por ahora..
         print("Ha terminado el rastreo...")
