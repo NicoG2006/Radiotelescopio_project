@@ -1,7 +1,7 @@
 import json
 from radio_logic import astronomy_logic as astro
 
-#Función para agregar nuevo objeto celeste en mini base de datos
+#Función para agregar nuevo objeto celeste en base de datos
 def guardar_obj():
     #Pedir datos nvo objeto
     print("="*30)
@@ -35,11 +35,11 @@ def guardar_obj():
 #Función para buscar un objeto existente en la mini base de datos
 def buscar_obj():
     #Carga dato en variable
-    with open("data.json", "r") as f:
-        data = json.load(f)
-    name = astro.object_name()
     try:
         #En caso de que si esté...
+        with open("data.json", "r") as f:
+            data = json.load(f)
+        name = astro.object_name()
         if name in data:
             ra = data[name]["ra"]
             dec = data[name]["dec"]
